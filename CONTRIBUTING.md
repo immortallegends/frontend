@@ -1,6 +1,6 @@
-# Contributing to StarLegends Contracts
+# Contributing to the StarLegends Frontend
 
-Thank you for contributing to the `starlegends-contracts` repository. This guide explains how to create branches, keep code formatted, lint Solidity files, and collaborate effectively.
+Thank you for contributing to the `immortallegends-frontend` repository. This guide explains how to set up the project, create branches, run local checks, and contribute effectively to the frontend.
 
 ## Table of Contents
 
@@ -20,8 +20,8 @@ Thank you for contributing to the `starlegends-contracts` repository. This guide
 2. Clone the repository locally:
 
 ```bash
-git clone https://github.com/immortallegends/contracts.git
-cd contracts
+git clone https://github.com/immortallegends/frontend.git
+cd frontend
 ```
 
 3. Install dependencies:
@@ -59,9 +59,9 @@ Allowed branch forms:
 
 Example branch names:
 
-- `feature/planet-nft-upgrade`
-- `fix/player-registration-validation`
-- `chore/add-solhint-config`
+- `feature/player-wallet-connect`
+- `fix/header-layout`
+- `chore/update-dependencies`
 
 If the change is associated with an issue or ticket, append the issue number if available:
 
@@ -93,7 +93,7 @@ Keeping the repository formatted and linted is required before committing or ope
 
 ### Prettier Formatting
 
-This repository uses Prettier for repository files.
+This repository uses Prettier for code and config files.
 
 Run:
 
@@ -103,25 +103,15 @@ pnpm run format
 
 This command writes formatting fixes to supported files across the repository.
 
-If you add new files, run the same command to format them as well.
+### ESLint
 
-### Solidity Linting
-
-This repository includes a Solidity linter configuration using Solhint.
-
-Run the full lint workflow before committing:
+Run the frontend lint workflow:
 
 ```bash
 pnpm run lint
 ```
 
-This performs a Prettier formatting check across the repository and runs Solhint on Solidity files. If you only want to run the Solidity linter, use:
-
-```bash
-pnpm run lint:solidity
-```
-
-If you add or modify `.sol` files, make sure they pass the linter.
+This checks JavaScript, TypeScript, and React files.
 
 ### Manual Check Before Commit
 
@@ -134,13 +124,14 @@ pnpm run lint
 
 If you have added or updated any tests, run them as well.
 
-### Push Validation
+### Hook Validation
 
-A Husky pre-push hook is enabled and will run:
+This repository uses Husky hooks:
 
-- `pnpm run lint:solidity`
+- `pre-commit` runs `pnpm lint-staged` and `pnpm validate-branch`
+- `pre-push` runs `pnpm test:e2e`
 
-This ensures Solidity files are validated before a push.
+Make sure your branch name is valid and staged files are linted/formatted before committing.
 
 ## Commit Guidelines
 
@@ -149,7 +140,7 @@ Write clear, concise commit messages. Use the imperative mood and include what c
 Example commit message format:
 
 ```text
-feat: add planet NFT upgrade route
+feat: add wallet connect button
 ```
 
 Common prefixes:
@@ -175,8 +166,8 @@ Common prefixes:
 
 - A clear description of the change.
 - The problem being solved.
-- Any schema, config, or contract changes.
-- Updated docs if new behavior or new files were added.
+- Any UI, contract, or integration updates.
+- Updated docs if new behavior or files were added.
 - Added or updated tests if applicable.
 - Instructions to reproduce the change if manual steps are needed.
 
@@ -186,7 +177,7 @@ When submitting a pull request:
 
 - Keep the scope narrow and focused.
 - Avoid unrelated changes in the same branch.
-- Ensure contracts and docs stay aligned.
+- Ensure frontend behavior and contract integrations stay aligned.
 - Address review comments with follow-up commits.
 
 ### After Review
@@ -197,11 +188,17 @@ When submitting a pull request:
 
 ## Common Scripts
 
-| Script                  | Command                  | Purpose                                               |
-| ----------------------- | ------------------------ | ----------------------------------------------------- |
-| Format files            | `pnpm run format`        | Format repository Markdown/config files with Prettier |
-| Fix (format + solidity) | `pnpm run fix`           | Run Prettier and `solhint --fix` to auto-fix files    |
-| Solidity lint           | `pnpm run lint:solidity` | Run Solhint over Solidity files                       |
+| Script               | Command                    | Purpose                                     |
+| -------------------- | -------------------------- | ------------------------------------------- |
+| Install dependencies | `pnpm install`             | Install workspace dependencies              |
+| Start dev server     | `pnpm run dev`             | Start the frontend locally                  |
+| Build production     | `pnpm run build`           | Build the application for production        |
+| Start production     | `pnpm run start`           | Run the production build                    |
+| Lint files           | `pnpm run lint`            | Run ESLint across the workspace             |
+| Format files         | `pnpm run format`          | Format files with Prettier                  |
+| Validate branch      | `pnpm run validate-branch` | Ensure branch name follows repo conventions |
+| Lint staged files    | `pnpm run lint-staged`     | Run lint-staged on staged changes           |
+| E2E check            | `pnpm run test:e2e`        | Run pre-push e2e checks or stub workflow    |
 
 ## Notes
 

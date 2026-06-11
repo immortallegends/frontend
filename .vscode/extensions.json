@@ -29,5 +29,8 @@
     "pkief.material-icon-theme",
     "naumovs.color-highlight"
   ],
-  "unwantedRecommendations": ["hookyqr.beautify", "ms-vscode.vscode-typescript-tslint-plugin"]
+  "unwantedRecommendations": [
+    "hookyqr.beautify",
+    "ms-vscode.vscode-typescript-tslint-plugin"
+  ]
 }

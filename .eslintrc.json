@@ -1,7 +1,7 @@
 {
   "root": true,
-  "extends": ["next/core-web-vitals", "prettier"],
-  "plugins": ["react", "@typescript-eslint"],
+  "extends": ["prettier"],
+  "plugins": ["react", "@typescript-eslint", "react-hooks"],
   "parser": "@typescript-eslint/parser",
   "parserOptions": {
     "ecmaVersion": "latest",
@@ -24,6 +24,8 @@
   "rules": {
     "react/react-in-jsx-scope": "off",
     "react/prop-types": "off",
+    "react-hooks/rules-of-hooks": "error",
+    "react-hooks/exhaustive-deps": "warn",
     "@typescript-eslint/no-unused-vars": [
       "warn",
       {
@@ -31,10 +33,11 @@
         "varsIgnorePattern": "^_"
       }
     ],
+    "@typescript-eslint/no-explicit-any": "warn",
     "no-console": [
-      "off",
+      "warn",
       {
-        "allow": ["warn", "error", "info", "off", "log"]
+        "allow": ["warn", "error"]
       }
     ]
   }
